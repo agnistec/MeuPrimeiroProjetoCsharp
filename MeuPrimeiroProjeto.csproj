@@ -1,10 +1,60 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<!--
+  Este arquivo .csproj configura o projeto C# usando XML.
+  dotnet build e dotnet run leem estas configurações para compilar o código
+  (como Program.cs) e gerar a aplicação.
+  Comentários XML podem ocupar uma ou várias linhas e são ignorados na compilação.
+  // e /* ... */ não funcionam como comentários neste arquivo.
+-->
 
+<!--
+  Project inicia a configuração do projeto.
+  Sdk escolhe o conjunto de ferramentas e regras usado na compilação.
+  Microsoft.NET.Sdk inclui automaticamente os arquivos C# do projeto,
+  como Program.cs, sem precisar listar cada arquivo aqui.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- PropertyGroup agrupa as propriedades de configuração do projeto. -->
   <PropertyGroup>
+    <!--
+      OutputType define o tipo de saída gerada pela compilação.
+      Exe indica um programa executável, neste caso uma aplicação de console.
+      Você pode executar o programa com dotnet run.
+    -->
     <OutputType>Exe</OutputType>
+
+    <!--
+      TargetFramework define a versão alvo: net10.0 significa .NET 10.
+      Determina quais APIs e recursos da plataforma ficam disponíveis.
+      Para compilar, é necessário um SDK compatível com esse alvo.
+    -->
     <TargetFramework>net10.0</TargetFramework>
+
+    <!--
+      ImplicitUsings com enable importa automaticamente namespaces comuns,
+      como System, System.Collections.Generic, System.Linq e System.Threading.Tasks.
+      Por isso, Program.cs pode usar Console e Any sem escrever
+      using System; e using System.Linq; no início do arquivo.
+      Você pode escrever esses using explicitamente, mas aqui seriam redundantes.
+    -->
     <ImplicitUsings>enable</ImplicitUsings>
+
+    <!--
+      Nullable com enable habilita a análise de referências que podem ser null.
+      O compilador avisa sobre possíveis problemas com valores nulos.
+      Essa configuração não impede valores nulos durante a execução.
+
+      Em C#: string nome = "Ana"; expressa a intenção de não aceitar null.
+      Já string? resposta = null; indica que a variável pode receber null.
+
+      Console.ReadLine() pode retornar null. No seu Program.cs, a expressão
+      (Console.ReadLine() ?? "").Trim() usa ?? "" para substituir null por texto
+      vazio, permitindo chamar Trim() com segurança.
+    -->
     <Nullable>enable</Nullable>
+
+  <!-- Fecha o grupo de propriedades. -->
   </PropertyGroup>
 
+<!-- Fecha a configuração do projeto. -->
 </Project>
