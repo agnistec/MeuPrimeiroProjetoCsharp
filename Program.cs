@@ -41,7 +41,7 @@ Console.WriteLine($"{valor:F0}");
 Console.WriteLine($"{valor:F1}");
 Console.WriteLine($"{valor:F2}");
 Console.WriteLine($"{valor:F3}");
-Console.WriteLine($"{valor:E2}");
+Console.WriteLine($"{valor:F4}");
 
 /*
 Formato	Finalidade	Exemplo de resultado
@@ -77,6 +77,9 @@ if (status_mostrar.Any(char.IsDigit))
     return;                                                // Encerra o programa após mostrar o aviso.
 }                                                          // Fim do bloco de números.
 
+
+                                                           // Essa linha de código em C# verifica se a variável "status_mostrar" contém pelo menos um 
+                                                           // caractere que não seja uma letra nem um espaço em branco, como números ou caracteres especiais.
                                                            // c representa cada caractere; => define a condição; ! significa "não" e && significa "e".
                                                            // Procura caracteres que não sejam letras nem espaços em branco, como @, ! e #.
 if (status_mostrar.Any(c => !char.IsLetter(c) && !char.IsWhiteSpace(c)))
@@ -88,12 +91,12 @@ if (status_mostrar.Any(c => !char.IsLetter(c) && !char.IsWhiteSpace(c)))
                                                            // Declara a variável booleana; seu valor será definido somente se o texto for aceito.
 bool emOperacao;
 
-                                                           // Compara com Operando, ignorando diferenças entre letras maiúsculas e minúsculas.
-if (status_mostrar.Equals("Operando", StringComparison.OrdinalIgnoreCase))
+                                                           // Compara com o texto "Operando", ignorando diferenças entre letras maiúsculas e minúsculas.
+if (status_mostrar.Equals("Operando",StringComparison.OrdinalIgnoreCase))
 {                                                          // Início do bloco para o status Operando.
     emOperacao = true;                                     // true indica que está em operação.
 }                                                          // Fim do bloco para Operando.
-                                                           // Se não era Operando, compara com Parado, também ignorando maiúsculas e minúsculas.
+                                                           // Se não era Operando, compara com o texto "Parado", também ignorando maiúsculas e minúsculas.
 else if (status_mostrar.Equals("Parado", StringComparison.OrdinalIgnoreCase))
 {                                                          // Início do bloco para o status Parado.
     emOperacao = false;                                    // false indica que está parado.
@@ -108,3 +111,5 @@ else                                                       // Executado quando o
 Console.WriteLine($"Status Digitado, {status_mostrar}!");
                                                            // O operador ternário (condição ? valorSeVerdadeiro : valorSeFalso) escolhe qual status mostrar.
 Console.WriteLine($"Status: {(emOperacao ? "Operando" : "Parado")}");
+
+
