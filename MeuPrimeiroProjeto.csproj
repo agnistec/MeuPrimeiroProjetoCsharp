@@ -56,5 +56,17 @@
   <!-- Fecha o grupo de propriedades. -->
   </PropertyGroup>
 
+<!-- Exclui o arquivo Program.cs da compilação. -->
+<ItemGroup>
+  <Compile Remove="Program.cs" />
+  <!-- Cópia local da biblioteca do SOLIDWORKS, usada pelo LeituraDados_Peça.cs. -->
+  <Reference Include="SolidWorks.Interop.swdocumentmgr">
+    <HintPath>libs\SolidWorks.Interop.swdocumentmgr.dll</HintPath>
+    <Private>true</Private>
+    <EmbedInteropTypes>false</EmbedInteropTypes>
+  </Reference>
+</ItemGroup>
+
 <!-- Fecha a configuração do projeto. -->
 </Project>
+
